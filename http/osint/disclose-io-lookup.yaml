@@ -30,7 +30,7 @@ http:
 
         {"input":"{{Host}}"}
 
-    # `@timeout: 45s` overrides Nuclei's 10s default: a lookup can take ~30s, and a
+    # `@timeout: 45s` overrides Nuclei's 10s default: a lookup can take up to 45s, and a
     # client that gives up early gets nothing while the service keeps working.
     # `@Host` sends the request to lookup.disclose.io while {{Host}} still resolves to
     # each scanned target — so the target is looked up, not probed. All lookup outcomes
