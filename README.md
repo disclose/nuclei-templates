@@ -42,7 +42,7 @@ nuclei -l hosts.txt -t disclose-nuclei-templates/ -bs 4 -rl 2 -duc
 
 ## Notes & caveats
 
-- **Unsigned template → you'll see a warning.** These templates aren't signed with ProjectDiscovery's key, so Nuclei prints an "unsigned templates" notice and asks you to allow them; `-duc` (disable update check) keeps runs quiet. `http` templates still execute normally — only `code`-protocol templates are ever *blocked* when unsigned.
+- **Unsigned templates.** These templates aren't signed with ProjectDiscovery's key. `http` templates run normally without a signature; only `code`-protocol templates are ever *blocked* when unsigned. Nuclei v3.11.1 printed no unsigned-template notice for them (checked 2026-12-08); other versions may print one. `-duc` (disable update check) keeps runs quiet.
 - **Keep the template's `User-Agent`.** Requests with other scanner user agents may be refused with `403`.
 - **Route-aware output.** Findings include `routeSummary` plus the ordered `contactGroups` entity, relationship, route class, and contact values. Flat contacts remain extracted for compatibility.
 - **The pipe is often the better tool.** If you're already producing scan output, [`dio-lookup`](https://github.com/disclose/dio-lookup) enriches it directly and **de-duplicates hosts first** (kinder to the rate limit): `nuclei -u example.com -jsonl | dio-lookup --nuclei`. Reach for the template when you want the disclosure contact **inline in your Nuclei findings**; reach for the pipe for large scans and automation.
